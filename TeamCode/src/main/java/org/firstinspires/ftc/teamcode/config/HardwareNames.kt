@@ -7,5 +7,6 @@ object HardwareNames {
     const val BACK_LEFT = "leftBack"
     const val BACK_RIGHT = "rightBack"
     const val PINPOINT = "pinpoint"
+    const val CAMERA = "limelight"
     const val INTAKE = "intakeMotor"
 }

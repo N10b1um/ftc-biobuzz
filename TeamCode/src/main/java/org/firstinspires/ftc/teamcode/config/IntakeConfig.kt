@@ -1,11 +1,7 @@
 package org.firstinspires.ftc.teamcode.config
 
-import com.acmerobotics.dashboard.config.Config
-
 /** Wiring applies at setup; powers and jam thresholds apply each loop. */
-@Config
 object IntakeConfig {
-    @JvmField var MOTOR_NAME = "intakeMotor"
     @JvmField var INVERT_MOTOR = true
     @JvmField var INTAKE_POWER = 1.0
     @JvmField var EJECT_POWER = -1.0

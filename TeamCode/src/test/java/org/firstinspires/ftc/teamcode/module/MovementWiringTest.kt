@@ -21,10 +21,6 @@ class MovementWiringTest {
 
     @Test fun previousWiringReproducesAllThreeReportedFailures() {
         rightWiresSwapped = true
-        DriveConfig.FRONT_LEFT_NAME = "leftFront"
-        DriveConfig.FRONT_RIGHT_NAME = "rightFront"
-        DriveConfig.BACK_LEFT_NAME = "leftBack"
-        DriveConfig.BACK_RIGHT_NAME = "rightBack"
         DriveConfig.INVERT_FRONT_LEFT = true
         DriveConfig.INVERT_FRONT_RIGHT = true
         DriveConfig.INVERT_BACK_LEFT = true

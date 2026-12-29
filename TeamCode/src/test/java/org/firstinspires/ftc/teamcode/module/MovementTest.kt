@@ -114,7 +114,7 @@ class MovementTest {
         assertEquals(DcMotorSimple.Direction.FORWARD, motors[3].direction)
     }
 
-    @Test fun dashboardDirectionChangesApplyWithoutRestartingOpMode() {
+    @Test fun configuredDirectionChangesApplyWithoutRestartingOpMode() {
         DriveConfig.INVERT_FRONT_LEFT = false
         DriveConfig.INVERT_FRONT_RIGHT = false
         DriveConfig.INVERT_BACK_LEFT = false

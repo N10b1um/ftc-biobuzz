@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple
 import com.qualcomm.robotcore.hardware.HardwareMap
 import org.firstinspires.ftc.robotcore.external.Telemetry
 import org.firstinspires.ftc.teamcode.config.DriveConfig
+import org.firstinspires.ftc.teamcode.config.HardwareNames
 import org.firstinspires.ftc.teamcode.config.ModuleConfig
 import org.firstinspires.ftc.teamcode.types.MovementParams
 import org.firstinspires.ftc.teamcode.types.WheelsRatio
@@ -22,15 +23,15 @@ class Movement internal constructor(
         headingSource: PinpointHeading? = null
     ) : this(
         if (ModuleConfig.ENABLE_DRIVETRAIN) listOf(
-            DriveConfig.FRONT_LEFT_NAME, DriveConfig.FRONT_RIGHT_NAME,
-            DriveConfig.BACK_LEFT_NAME, DriveConfig.BACK_RIGHT_NAME
+            HardwareNames.FRONT_LEFT, HardwareNames.FRONT_RIGHT,
+            HardwareNames.BACK_LEFT, HardwareNames.BACK_RIGHT
         ).map(motorByName) else emptyList(),
         voltage,
         headingSource
     )
 
     constructor(hardwareMap: HardwareMap) : this(
-        { hardwareMap.get(DcMotorEx::class.java, it) },
+        { hardwareMap.requiredDevice<DcMotorEx>(it) },
         { hardwareMap.voltageSensor.firstOrNull()?.voltage ?: DriveConfig.NOMINAL_VOLTAGE },
         if (ModuleConfig.ENABLE_DRIVETRAIN && ModuleConfig.ENABLE_PINPOINT) PinpointHeading(hardwareMap) else null
     )

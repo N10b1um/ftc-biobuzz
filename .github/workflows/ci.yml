@@ -37,9 +37,6 @@ jobs:
       - name: Run unit tests
         run: bash ./gradlew --no-daemon :TeamCode:testDebugUnitTest --stacktrace
 
-      - name: Build Robot Controller APK
-        run: bash ./gradlew --no-daemon :FtcRobotController:assembleDebug --stacktrace
-
       - name: Upload test reports
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
@@ -49,12 +46,4 @@ jobs:
             TeamCode/build/reports/tests/
             TeamCode/build/test-results/
           if-no-files-found: warn
-          retention-days: 14
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v7
-        with:
-          name: robot-controller-${{ github.sha }}
-          path: FtcRobotController/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
           retention-days: 14

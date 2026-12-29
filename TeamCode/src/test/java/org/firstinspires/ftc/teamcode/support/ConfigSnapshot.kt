@@ -5,7 +5,7 @@ import org.firstinspires.ftc.teamcode.config.IntakeConfig
 import org.firstinspires.ftc.teamcode.config.ModuleConfig
 import java.lang.reflect.Modifier
 
-/** Restores Dashboard globals after each test to avoid order-dependent results. */
+/** Restores configuration values after each test to avoid order-dependent results. */
 class ConfigSnapshot : AutoCloseable {
     private val values = listOf(DriveConfig::class.java, IntakeConfig::class.java, ModuleConfig::class.java)
         .flatMap { it.fields.toList() }

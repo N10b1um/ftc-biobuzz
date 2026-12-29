@@ -1,9 +1,6 @@
 package org.firstinspires.ftc.teamcode.config
 
-import com.acmerobotics.dashboard.config.Config
-
-/** Driver response settings apply live; bindings are defined in MainTeleOp. */
-@Config
+/** Driver response settings; bindings are defined in MainTeleOp. */
 object TeleOpConfig {
     @JvmField var STICK_DEADZONE = 0.1
     @JvmField var CUBIC_STICKS = true

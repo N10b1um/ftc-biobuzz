@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.handlers
 
-import com.acmerobotics.dashboard.FtcDashboard
-import com.acmerobotics.dashboard.telemetry.MultipleTelemetry
 import com.qualcomm.robotcore.hardware.HardwareMap
 import org.firstinspires.ftc.robotcore.external.Telemetry
 import org.firstinspires.ftc.teamcode.module.Dribbler
@@ -66,9 +64,6 @@ class Actions(hardwareMap: HardwareMap) : AutoCloseable {
     }
 
     companion object {
-        fun getFTCDashboardTelemetry(base: Telemetry): Telemetry =
-            MultipleTelemetry(base, FtcDashboard.getInstance().telemetry)
-
         internal fun shapeAxis(axis: Double, deadzone: Double, cubic: Boolean): Double {
             if (!axis.isFinite() || !deadzone.isFinite() || deadzone !in 0.0..1.0) return 0.0
             val value = axis.coerceIn(-1.0, 1.0)

@@ -39,7 +39,6 @@ class MainTeleOp : LinearOpMode() {
     }
 
     private fun initialize() {
-        telemetry = Actions.getFTCDashboardTelemetry(telemetry)
         actions.setup()
         fieldCentric = TeleOpConfig.FIELD_CENTRIC_DEFAULT && actions.hasHeading
         telemetry.addData("Controls", "Left stick: move; right stick X: turn; left stick button: brake")
